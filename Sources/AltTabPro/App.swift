@@ -91,6 +91,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Register the configured hot‑key (default: Option‑Tab).
         ShortcutRegistry.shared.register(PreferencesManager.shared.hotKeyCombo,
                                          config: ShortcutConfig(mode: .instant))
+        // Keep the login-item registration in sync with the preference. This
+        // also performs the automatic first-launch registration (the
+        // preference defaults to on), and is idempotent on later launches.
+        LaunchAtLogin.setEnabled(PreferencesManager.shared.launchAtLogin)
         logMessage("[App] FreeTab running in the menu bar (accessory mode)")
     }
 

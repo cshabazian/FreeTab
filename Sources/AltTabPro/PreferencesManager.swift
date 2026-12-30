@@ -30,6 +30,7 @@ final class PreferencesManager: ObservableObject {
         case hotKeyCode
         case style // "grid" or "list"
         case excludedBundleIDs // [String]
+        case launchAtLogin // Bool
     }
 
     // MARK: - Hot‑key (default: Option‑Tab — the combo actually registered)
@@ -56,6 +57,14 @@ final class PreferencesManager: ObservableObject {
         didSet { defaults.set(excludedBundleIDs, forKey: Key.excludedBundleIDs.rawValue) }
     }
 
+    // MARK: - Launch at login (default: on)
+    @Published var launchAtLogin: Bool {
+        didSet {
+            defaults.set(launchAtLogin, forKey: Key.launchAtLogin.rawValue)
+            LaunchAtLogin.setEnabled(launchAtLogin)
+        }
+    }
+
     private init() {
         let code = defaults.integer(forKey: Key.hotKeyCode.rawValue)
         let modsRaw = defaults.integer(forKey: Key.hotKeyModifiers.rawValue)
@@ -65,6 +74,10 @@ final class PreferencesManager: ObservableObject {
                                     : NSEvent.ModifierFlags(rawValue: UInt(modsRaw))))
         _style = Published(initialValue: Style(rawValue: defaults.string(forKey: Key.style.rawValue) ?? "list") ?? .list)
         _excludedBundleIDs = Published(initialValue: defaults.stringArray(forKey: Key.excludedBundleIDs.rawValue) ?? [])
+        // Launch at login defaults to ON for first-time users; only an
+        // explicit earlier "off" keeps it disabled.
+        let launchDefault = defaults.object(forKey: Key.launchAtLogin.rawValue) == nil
+        _launchAtLogin = Published(initialValue: launchDefault ? true : defaults.bool(forKey: Key.launchAtLogin.rawValue))
     }
 
     func addExcluded(bundleID: String) {

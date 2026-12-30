@@ -51,6 +51,13 @@ struct PreferencesView: View {
                 .padding(.vertical, 4)
             }
 
+            // Launch at login — registers FreeTab as a login item so it
+            // starts automatically after reboot/logout.
+            GroupBox(label: Text("Startup")) {
+                Toggle("Launch FreeTab at login", isOn: $prefs.launchAtLogin)
+                    .padding(.vertical, 2)
+            }
+
             // Excluded applications — pick from the running apps, like the switcher list.
             GroupBox(label: Text("Excluded applications")) {
                 VStack(alignment: .leading, spacing: 8) {
@@ -102,7 +109,7 @@ struct PreferencesView: View {
 
             // Version display
             GroupBox(label: Text("About")) {
-                Text("Version: 0.7.26")
+                Text("Version: 0.7.27")
             }
         }
         .padding()

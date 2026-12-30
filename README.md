@@ -75,6 +75,9 @@ Open **Settings…** from the menu bar icon:
 
 - **Switcher style** — List (vertical rows, default) or Grid. Applies
   immediately, no restart needed.
+- **Launch at login** — on by default; FreeTab registers itself as a login
+  item so the switcher is always ready. Toggle it off to start FreeTab
+  manually. (Also visible in **System Settings → General → Login Items**.)
 - **Excluded applications** — add or remove running apps to keep them out of
   the switcher list.
 - **Hot‑key** — shows the current combo (Option‑Tab).
@@ -107,6 +110,7 @@ AltTabPro/
 │   ├─ WindowInfo.swift        # Window model
 │   ├─ PreferencesManager.swift# UserDefaults-backed preferences
 │   ├─ PreferencesView.swift   # Settings UI
+│   ├─ LaunchAtLogin.swift     # Login-item registration (SMAppService)
 │   ├─ PreviewView.swift       # App-icon preview cells
 │   ├─ AutoSizer.swift         # Switcher sizing helpers
 │   ├─ SearchEngine.swift      # (reserved) search support
