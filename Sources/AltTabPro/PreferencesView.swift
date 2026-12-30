@@ -109,7 +109,7 @@ struct PreferencesView: View {
 
             // Version display
             GroupBox(label: Text("About")) {
-                Text("Version: 0.7.27")
+                Text("Version: 0.9.0")
             }
         }
         .padding()
