@@ -1,0 +1,25 @@
+# SwiftPM build artifacts
+.build/
+
+# Xcode
+DerivedData/
+build/
+*.xcworkspace
+*.xcworkspace/**
+*.xcodeproj/project.xcworkspace
+*.xcodeproj/xcuserdata/
+*.xcodeproj/*.xccheckout
+*.xcodeproj/*.xcscmblueprint
+
+# Packaging output
+dist/
+*.dmg
+
+# OS generated files
+.DS_Store
+
+# Editors
+*.swp
+*~
+.idea/
+.vscode/
